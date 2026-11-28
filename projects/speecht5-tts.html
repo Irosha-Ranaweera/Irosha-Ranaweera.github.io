@@ -47,9 +47,30 @@
     <section class="case-hero">
       <div class="container">
         <p class="crumb"><a href="../#projects">← All projects</a></p>
-        <div class="badges reveal"><span class="badge">Team project</span><span class="badge neutral">Team of 3</span><span class="badge neutral">Generative AI</span></div>
-        <h1 class="reveal">Fine-Tuning SpeechT5 for Text-to-Speech</h1>
-        <p class="summary reveal d1">We adapted a pretrained text-to-speech model to a single speaker's voice, then ran controlled experiments to see what actually matters: how much data, which parts of the model to train, and which vocoder turns the prediction into sound.</p>
+        <div class="case-hero-grid">
+          <div>
+            <div class="badges reveal"><span class="badge">Team project</span><span class="badge neutral">Team of 3</span><span class="badge neutral">Generative AI</span></div>
+            <h1 class="reveal">Fine-Tuning SpeechT5 for Text-to-Speech</h1>
+            <p class="summary reveal d1">We adapted a pretrained text-to-speech model to a single speaker's voice, then ran controlled experiments to see what actually matters: how much data, which parts of the model to train, and which vocoder turns the prediction into sound.</p>
+          </div>
+          <figure class="case-visual reveal d1">
+            <div class="viz-panel wave-player" data-wave>
+              <span class="viz-tag">Real output · best system</span>
+              <script type="application/json">{"peaks":[0.74,0.36,0.46,0.73,0.93,0.18,0.13,0.92,0.91,0.19,0.18,0.65,0.17,0.71,0.54,0.47,0.27,0.75,0.76,0.22,0.39,0.47,0.32,0.43,0.51,0.43,0.41,0.33,0.33,0.29,0.39,0.46,0.28,0.33,0.79,0.79,0.49,0.68,0.45,0.23,0.66,0.65,0.11,0.44,0.5,0.3,0.2,0.06,0.04,0.04,0.04,0.04,0.04,0.15,0.95,0.88,0.69,0.47,0.61,0.57,0.63,1.0,0.91,0.32,0.16,0.44,0.41,0.37,0.36,0.41,0.1,0.3,0.07,0.14,0.76,0.53,0.39,0.4,0.31,0.09,0.45,0.2,0.3,0.3,0.3,0.38,0.35,0.47,0.42,0.41,0.36,0.35,0.25,0.28,0.19,0.05]}</script>
+              <div class="wave-top">
+                <button class="wave-btn" type="button" aria-label="Play sample">
+                  <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                </button>
+                <div class="wave-meta"><b>Fine-tuned on 3,000 clips</b><span>Word error rate 2.56% · 5.8 seconds</span></div>
+              </div>
+              <div class="wave-bars" aria-hidden="true"></div>
+              <p class="wave-sentence">"But the effect of this legislation was rather weakened by the remoteness of the pressure exercised."</p>
+              <audio preload="none" src="../assets/audio/tts-expB.wav"></audio>
+            </div>
+            <figcaption>The waveform is drawn from the generated audio file. Press play to hear the best system read a held-out test sentence.</figcaption>
+          </figure>
+        </div>
         <dl class="meta-grid reveal d2">
           <div><dt>Context</dt><dd>Postgraduate team project, Adelaide University</dd></div>
           <div><dt>My role</dt><dd>Evaluation, experiment runs, demo, 2 experiments</dd></div>

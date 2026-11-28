@@ -9,6 +9,8 @@
      [data-stepper]             step-by-step workflow
      [data-chart]               chart rendered from a child <script type="application/json">
      [data-weibull-demo]        illustrative survival-curve demo
+     [data-waffle]              "n out of 100" grids from inline JSON
+     [data-wave]                waveform player for an <audio> sample, peaks from inline JSON
 */
 (function () {
   'use strict';
@@ -397,8 +399,66 @@
     update();
   });
 
-  /* ---------- Hero scene: stop the travelling pulse for reduced motion ---------- */
-  if (reduceMotion) $all('svg.scene').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
+  /* ---------- Waffle: "n out of 100", filled in when scrolled into view ---------- */
+  $all('[data-waffle]').forEach(function (host) {
+    var spec = readJSON(host);
+    if (!spec) return;
+    var waffles = [];
+    spec.groups.forEach(function (g) {
+      var w = el('div', 'waffle');
+      w.appendChild(el('h3', null, g.label));
+      var cells = el('div', 'cells');
+      cells.setAttribute('role', 'img');
+      cells.setAttribute('aria-label', g.label + ': ' + g.value + ' out of 100. ' + (g.detail || ''));
+      for (var i = 0; i < 100; i++) {
+        var c = el('i');
+        c.style.setProperty('--i', String(i));
+        if (i < g.value) c.className = 'flag';
+        cells.appendChild(c);
+      }
+      w.appendChild(cells);
+      var big = el('span', 'big', g.value + ' ');
+      big.appendChild(el('small', null, 'of 100'));
+      w.appendChild(big);
+      host.insertBefore(w, host.querySelector('.waffle-key'));
+      waffles.push(w);
+    });
+    function on() { waffles.forEach(function (w) { w.classList.add('is-on'); }); }
+    if (reduceMotion) on(); else onVisible(host, on);
+  });
+
+  /* ---------- Waveform player for a real audio sample ---------- */
+  $all('[data-wave]').forEach(function (host) {
+    var spec = readJSON(host);
+    var audio = host.querySelector('audio');
+    var btn = host.querySelector('.wave-btn');
+    var barsHost = host.querySelector('.wave-bars');
+    if (!spec || !audio || !btn || !barsHost) return;
+    var bars = spec.peaks.map(function (p) {
+      var b = el('i');
+      b.style.height = Math.round(p * 100) + '%';
+      barsHost.appendChild(b);
+      return b;
+    });
+    function paint() {
+      var f = audio.duration ? audio.currentTime / audio.duration : 0;
+      var n = Math.round(f * bars.length);
+      bars.forEach(function (b, i) { b.classList.toggle('on', i < n); });
+    }
+    btn.addEventListener('click', function () {
+      if (audio.paused) audio.play(); else audio.pause();
+    });
+    audio.addEventListener('play', function () { host.classList.add('is-playing'); btn.setAttribute('aria-label', 'Pause sample'); });
+    audio.addEventListener('pause', function () { host.classList.remove('is-playing'); btn.setAttribute('aria-label', 'Play sample'); });
+    audio.addEventListener('ended', function () { audio.currentTime = 0; paint(); });
+    audio.addEventListener('timeupdate', paint);
+    barsHost.addEventListener('click', function (e) {
+      var r = barsHost.getBoundingClientRect();
+      var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (audio.duration) { audio.currentTime = f * audio.duration; paint(); }
+      else { audio.addEventListener('loadedmetadata', function once() { audio.currentTime = f * audio.duration; audio.removeEventListener('loadedmetadata', once); }); audio.play(); }
+    });
+  });
 
   /* ---------- Footer year ---------- */
   $all('[data-year]').forEach(function (n) { n.textContent = String(new Date().getFullYear()); });

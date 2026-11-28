@@ -47,23 +47,45 @@
     <section class="case-hero">
       <div class="container">
         <p class="crumb"><a href="../#projects">← All projects</a></p>
-        <div class="badges reveal"><span class="badge">Individual project</span><span class="badge neutral">Generative AI</span><span class="badge neutral">LLM application</span></div>
-        <h1 class="reveal">Cyber Incident Response Assistant</h1>
-        <p class="summary reveal d1">When a security incident happens, responders need clear, trustworthy guidance quickly. I built a retrieval-augmented assistant that answers their questions from vetted security sources, cites them, and runs entirely on a local machine.</p>
+        <div class="case-hero-grid">
+          <div>
+            <div class="badges reveal"><span class="badge">Individual project</span><span class="badge neutral">Generative AI</span><span class="badge neutral">LLM application</span></div>
+            <h1 class="reveal">Cyber Incident Response Assistant</h1>
+            <p class="summary reveal d1">When a security incident happens, responders need clear, trustworthy guidance quickly. I built a retrieval-augmented assistant that answers their questions from vetted security sources, cites them, and runs entirely on a local machine.</p>
+            <div class="btn-row reveal d2">
+              <a class="btn" href="https://github.com/Irosha-Ranaweera/cyber-incident-response-rag">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub
+              </a>
+              <a class="btn" href="../assets/docs/cyber-incident-rag-report.pdf" data-optional-file="../assets/docs/cyber-incident-rag-report.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)
+              </a>
+            </div>
+          </div>
+          <figure class="case-visual reveal d1">
+            <div class="viz-panel">
+              <span class="viz-tag">What happens to each question</span>
+              <svg viewBox="0 0 440 244" role="img" aria-label="Pipeline: a question is embedded and searched across 4,770 chunks, the top three passages are reranked, Llama 3.1 8B runs locally and returns an answer that cites its sources">
+                <defs><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8aa0b6"/></marker></defs>
+                <rect class="sch-node" x="20" y="44" width="104" height="48" rx="10"/><text class="sch-title" x="72" y="64" text-anchor="middle">Question</text><text class="sch-sub" x="72" y="80" text-anchor="middle">from a responder</text>
+                <rect class="sch-node" x="168" y="44" width="104" height="48" rx="10"/><text class="sch-title" x="220" y="64" text-anchor="middle">Search</text><text class="sch-sub" x="220" y="80" text-anchor="middle">4,770 chunks</text>
+                <rect class="sch-node" x="316" y="44" width="104" height="48" rx="10"/><text class="sch-title" x="368" y="64" text-anchor="middle">Top 3</text><text class="sch-sub" x="368" y="80" text-anchor="middle">passages</text>
+                <rect class="sch-node" x="316" y="148" width="104" height="48" rx="10"/><text class="sch-title" x="368" y="168" text-anchor="middle">Rerank</text><text class="sch-sub" x="368" y="184" text-anchor="middle">match + authority</text>
+                <rect class="sch-node hl" x="168" y="148" width="104" height="48" rx="10"/><text class="sch-title" x="220" y="168" text-anchor="middle">Llama 3.1 8B</text><text class="sch-sub" x="220" y="184" text-anchor="middle">local, via Ollama</text>
+                <rect class="sch-node" x="20" y="148" width="104" height="48" rx="10"/><text class="sch-title" x="72" y="168" text-anchor="middle">Cited answer</text><text class="sch-sub" x="72" y="184" text-anchor="middle">[Source 1] [Source 2]</text>
+                <path class="sch-edge" d="M124 68H166M272 68H314M368 92V146M316 172H274M168 172H126" marker-end="url(#ahv)"/>
+                <path class="sch-flow" d="M124 68H166M272 68H314M368 92V146M316 172H274M168 172H126"/>
+                <text class="sch-sub" x="220" y="228" text-anchor="middle">Runs on a local machine: no incident data leaves it.</text>
+              </svg>
+            </div>
+            <figcaption>Each claim in the answer must cite one of the retrieved passages from NIST, CISA, MITRE ATT&amp;CK and six other sources.</figcaption>
+          </figure>
+        </div>
         <dl class="meta-grid reveal d2">
           <div><dt>Context</dt><dd>Postgraduate project, Adelaide University</dd></div>
           <div><dt>My role</dt><dd>Sole developer and author</dd></div>
           <div><dt>Timeline</dt><dd>March – May 2026</dd></div>
           <div><dt>Stack</dt><dd>Python, ChromaDB, Sentence Transformers, Ollama</dd></div>
         </dl>
-        <div class="btn-row reveal d2">
-          <a class="btn" href="https://github.com/Irosha-Ranaweera/cyber-incident-response-rag">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub
-          </a>
-          <a class="btn" href="../assets/docs/cyber-incident-rag-report.pdf" data-optional-file="../assets/docs/cyber-incident-rag-report.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)
-          </a>
-        </div>
       </div>
     </section>
 
