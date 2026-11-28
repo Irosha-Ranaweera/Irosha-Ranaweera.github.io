@@ -32,3 +32,7 @@ Plain HTML, CSS and JavaScript with no framework or build step. GitHub Pages ser
 ## Preview locally
 
 Run `python -m http.server` in this folder and open http://localhost:8000.
+
+## After changing the CSS or JavaScript
+
+Every page loads `style.css?v=...` and `main.js?v=...`. Change the `v=` value on all pages whenever you edit those files, so browsers fetch the new version instead of a cached copy (GitHub Pages lets browsers cache files for 10 minutes).
