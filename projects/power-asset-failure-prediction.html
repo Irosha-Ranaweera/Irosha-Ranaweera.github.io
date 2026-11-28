@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Localised Asset Failure Risk Modelling · Irosha Ranaweera</title>
+  <meta name="description" content="Industry capstone with SA Power Networks: estimating each network asset's probability of failure from its age and local conditions while keeping the Weibull ageing curve.">
+  <meta property="og:title" content="Localised Asset Failure Risk Modelling · Irosha Ranaweera">
+  <meta property="og:description" content="Weibull-anchored machine learning for asset-level probability of failure.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307111f'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-weight='700' font-size='14' fill='%2356c8f5' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);return;}}catch(e){}d.setAttribute('data-theme',window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../" aria-label="Irosha Ranaweera, home"><span class="brand-mark">IR<span>.</span></span><span>Irosha Ranaweera</span></a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a class="btn btn-sm btn-contact" href="../#contact">Contact</a>
+          <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <p class="crumb"><a href="../#projects">← All projects</a></p>
+        <div class="badges reveal"><span class="badge">Industry project</span><span class="badge neutral">Team of 7</span><span class="badge neutral">Machine learning</span></div>
+        <h1 class="reveal">Localised Asset Failure Risk Modelling</h1>
+        <p class="summary reveal d1">An industry capstone with SA Power Networks. The goal was to estimate each network asset's probability of failure from its age <em>and</em> its local conditions, while keeping the Weibull ageing curve that asset engineers already use.</p>
+        <dl class="meta-grid reveal d2">
+          <div><dt>Context</dt><dd>Industry capstone, Adelaide University</dd></div>
+          <div><dt>My role</dt><dd>Developer, sub-team 3</dd></div>
+          <div><dt>Timeline</dt><dd>2026 · six sprints</dd></div>
+          <div><dt>Stack</dt><dd>Python, lifelines, scikit-learn, statsmodels</dd></div>
+        </dl>
+        <div class="btn-row reveal d2">
+          <a class="btn" href="mailto:irosharanaweera97@gmail.com?subject=Asset%20failure%20risk%20project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Ask me about this project
+          </a>
+          <span class="muted small" style="align-self:center">The code is private under the industry partner's confidentiality agreement.</span>
+        </div>
+        <div class="note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p>This work was done under a confidentiality agreement with the industry partner. The modelling data were synthetic, and project results are not published here. This page covers the problem, the approach and my role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="brief">
+          <div class="card reveal"><span class="k">The problem</span><p>The usual approach fits one Weibull survival curve per asset class, using age only. Two poles of the same age get the same failure probability, even if one stands in coastal salt spray and the other inland in dry soil.</p></div>
+          <div class="card reveal d1"><span class="k">The approach</span><p>Keep the Weibull ageing curve, then let machine learning scale each asset's risk up or down using environmental, operational and condition data. Engineers can still read the model in the terms they know.</p></div>
+          <div class="card reveal d2"><span class="k">The outcome</span><p>A working stacked model, a validation framework and handover documentation. The team chose a simpler direct Weibull model for the final prototype, and kept my stacked model as a comparator.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">The idea, in one interaction</h2>
+        <p class="lead reveal">Every asset follows the same ageing curve, but its local conditions scale the risk. Move the slider to see how that changes the chance that a 35-year-old asset fails in the next 10 years.</p>
+        <div class="card demo reveal" data-weibull-demo>
+          <div>
+            <span class="tag-illustrative">Illustrative, not project data</span>
+            <svg viewBox="0 0 620 300" role="img" aria-label="Cumulative failure probability against asset age, for the age-only curve and a curve adjusted by local factors">
+              <rect x="281.4" y="18" width="67.2" height="244" fill="var(--accent-soft)"/>
+              <g stroke="var(--grid)"><path d="M46 201H584M46 140H584M46 79H584M46 18H584"/></g>
+              <path d="M46 14V262H584" fill="none" stroke="var(--text-3)"/>
+              <path data-pop fill="none" stroke="var(--series-base)" stroke-width="2.5" stroke-dasharray="7 6"/>
+              <path data-loc fill="none" stroke="var(--series-1)" stroke-width="3"/>
+              <g font-family="Inter,sans-serif" font-size="12" fill="var(--text-3)">
+                <text x="46" y="282" text-anchor="middle">0</text><text x="180.5" y="282" text-anchor="middle">20</text><text x="315" y="282" text-anchor="middle">40</text><text x="449.5" y="282" text-anchor="middle">60</text><text x="584" y="282" text-anchor="middle">80</text>
+                <text x="38" y="266" text-anchor="end">0</text><text x="38" y="144" text-anchor="end">0.5</text><text x="38" y="22" text-anchor="end">1.0</text>
+                <text x="315" y="298" text-anchor="middle">Asset age (years)</text>
+                <text x="315" y="34" text-anchor="middle" fill="var(--text-2)">next 10 years</text>
+              </g>
+            </svg>
+          </div>
+          <div class="controls">
+            <label for="risk">Local risk multiplier</label>
+            <output for="risk">×1.00</output>
+            <input id="risk" type="range" min="-1.5" max="1.5" step="0.1" value="0.8" aria-describedby="risk-help">
+            <p class="small muted" id="risk-help">Left: favourable conditions. Right: harsher conditions, such as coastal exposure or heavy loading.</p>
+            <div class="readout">
+              <div><span>10-year failure chance, age only</span><b data-read-pop>–</b></div>
+              <div><span>10-year failure chance, with local factors</span><b data-read-loc>–</b></div>
+            </div>
+            <ul class="legend" style="margin-top:14px"><li><i style="background:var(--series-base)"></i>Age only</li><li><i style="background:var(--series-1)"></i>With local factors</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">How the model is built</h2>
+        <p class="lead reveal">Three stages. The machine-learning step never changes the shape of the ageing curve, only how high it sits for each asset.</p>
+        <div class="card diagram reveal">
+          <svg viewBox="0 0 900 290" role="img" aria-label="Diagram: asset data feeds a population Weibull model and a local risk score; a combiner merges them into per-asset failure probabilities">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+            <g class="node"><rect x="10" y="105" width="170" height="80" rx="12"/><text x="95" y="138" text-anchor="middle">Asset data</text><text class="sub" x="95" y="158" text-anchor="middle">age · condition · environment</text><text class="sub" x="95" y="173" text-anchor="middle">· operations</text></g>
+            <g class="node"><rect x="250" y="20" width="230" height="86" rx="12"/><text class="group-label" x="365" y="44" text-anchor="middle">Stage 0</text><text x="365" y="66" text-anchor="middle">Population Weibull</text><text class="sub" x="365" y="86" text-anchor="middle">one ageing curve per asset class</text></g>
+            <g class="node"><rect x="250" y="184" width="230" height="86" rx="12"/><text class="group-label" x="365" y="208" text-anchor="middle">Stage 1</text><text x="365" y="230" text-anchor="middle">Local risk score</text><text class="sub" x="365" y="250" text-anchor="middle">gradient boosting, age left out</text></g>
+            <g class="node hl"><rect x="550" y="102" width="170" height="86" rx="12"/><text class="group-label" x="635" y="126" text-anchor="middle">Stage 2</text><text x="635" y="148" text-anchor="middle">Combiner</text><text class="sub" x="635" y="168" text-anchor="middle">Weibull hazard as offset</text></g>
+            <g class="node"><rect x="770" y="105" width="120" height="80" rx="12"/><text x="830" y="138" text-anchor="middle">PoF per asset</text><text class="sub" x="830" y="158" text-anchor="middle">1, 5, 10 years</text></g>
+            <path class="edge" d="M180 135C215 135 215 63 248 63" marker-end="url(#ah)"/><path class="edge" d="M180 155C215 155 215 227 248 227" marker-end="url(#ah)"/>
+            <path class="edge" d="M480 63C515 63 515 135 548 135" marker-end="url(#ah)"/><path class="edge" d="M480 227C515 227 515 155 548 155" marker-end="url(#ah)"/>
+            <path class="edge" d="M720 145H768" marker-end="url(#ah)"/>
+            <path class="flow" d="M180 135C215 135 215 63 248 63M480 63C515 63 515 135 548 135M720 145H768"/>
+            <path class="flow" d="M180 155C215 155 215 227 248 227M480 227C515 227 515 155 548 155"/>
+          </svg>
+          <p class="diagram-caption">The combiner is a proportional-hazards model with a Weibull baseline: h(t | x) = H₀(t) · exp(α + β · r(x)).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">How the work unfolded</h2>
+        <p class="lead reveal">Six sprints, from literature review to handover. The most useful moment was finding a problem and rebuilding around it.</p>
+        <div class="stepper reveal" data-stepper>
+          <ol class="step-list" role="tablist" aria-label="Project stages">
+            <li><button class="step-btn" role="tab" id="st1" aria-controls="sp1" type="button">Scope and literature</button></li>
+            <li><button class="step-btn" role="tab" id="st2" aria-controls="sp2" type="button">Data quality, first model</button></li>
+            <li><button class="step-btn" role="tab" id="st3" aria-controls="sp3" type="button">Feature exploration</button></li>
+            <li><button class="step-btn" role="tab" id="st4" aria-controls="sp4" type="button">Problem found, rebuilt</button></li>
+            <li><button class="step-btn" role="tab" id="st5" aria-controls="sp5" type="button">Final tests and scale</button></li>
+            <li><button class="step-btn" role="tab" id="st6" aria-controls="sp6" type="button">Documentation, handover</button></li>
+          </ol>
+          <div>
+            <div class="card step-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><h3>Scope and literature</h3><p>Reviewed reliability and survival-analysis literature and proposed the core idea: keep the Weibull curve engineers trust, and let machine learning adjust it. Checked that a Weibull fit matched the non-parametric Kaplan–Meier curve before building on it.</p><ul class="tags"><li>Weibull</li><li>Kaplan–Meier</li><li>Literature review</li></ul></div>
+            <div class="card step-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><h3>Data quality and the first stacked model</h3><p>Profiled the dataset for missing values, redundant columns, outliers and impossible records, then built the first version of the three-stage stack: Weibull, then gradient boosting, then a combiner.</p><ul class="tags"><li>Data profiling</li><li>Preprocessing</li><li>Gradient boosting</li></ul></div>
+            <div class="card step-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><h3>Feature exploration</h3><p>Mapped 243 raw columns to 14 failure-related concepts from the literature, and checked features one asset class at a time. Built a small synthetic dataset with known effects to test whether the method could recover them. One finding: an apparent groundwater effect was really standing in for coastal exposure.</p><ul class="tags"><li>Feature selection</li><li>Known-answer test</li><li>Confounding</li></ul></div>
+            <div class="card step-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><h3>Problem found, model rebuilt</h3><p>Testing on assets the model had never seen showed that the earlier in-sample scores were far too optimistic. I rebuilt the evaluation with out-of-fold training for the combiner and a future-year test, so every reported number came from unseen data.</p><ul class="tags"><li>Out-of-fold</li><li>Leakage</li><li>Temporal validation</li></ul></div>
+            <div class="card step-panel" role="tabpanel" id="sp5" aria-labelledby="st5" hidden><h3>Final tests, bug fixes and scale</h3><p>Found and fixed scoring bugs in the evaluation code, then corrected my own earlier report. Ran the one-million-asset scalability test of a teammate's model. On the final time-based test the team selected the simpler direct Weibull model.</p><ul class="tags"><li>Debugging</li><li>Scalability</li><li>Model selection</li></ul></div>
+            <div class="card step-panel" role="tabpanel" id="sp6" aria-labelledby="st6" hidden><h3>Documentation and handover</h3><p>Wrote a handover document and a plain-language research summary for the client, including a correction notice, and presented the prototype demo and the final talk's conclusion.</p><ul class="tags"><li>Technical writing</li><li>Stakeholder communication</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">Checking features without an answer key</h2>
+        <p class="lead reveal">The main dataset had no ground truth, so a feature was trusted only if it passed every check.</p>
+        <div class="list-cards">
+          <div class="card reveal"><h3>Held-out performance</h3><p>Scored on assets the model never trained on.</p></div>
+          <div class="card reveal d1"><h3>Negative control</h3><p>A column of pure noise must never look significant.</p></div>
+          <div class="card reveal"><h3>Cross-model agreement</h3><p>Weibull AFT, Cox and gradient boosting agree on direction and rough size.</p></div>
+          <div class="card reveal d1"><h3>Bootstrap stability</h3><p>The effect keeps its sign across resamples.</p></div>
+          <div class="card reveal"><h3>Confounding checks</h3><p>The effect survives adjusting for correlated features.</p></div>
+          <div class="card reveal d1"><h3>Calibration</h3><p>Predicted risk matches observed Kaplan–Meier failure rates.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">My contribution</h2>
+        <p class="lead reveal">A seven-person team worked in three sub-teams. This is what I did, and what others did.</p>
+        <div class="two-col">
+          <div class="card contrib mine reveal">
+            <h3><span class="badge">Mine</span>What I did</h3>
+            <ul>
+              <li>The stacked Weibull modelling stream on my own branch: 17 commits covering notebooks, README and tests.</li>
+              <li>The validation framework, including the known-answer test and the out-of-fold rebuild.</li>
+              <li>A handover document and a research summary for the client, with a correction of my earlier report.</li>
+              <li>The one-million-asset scalability test of a teammate's model.</li>
+              <li>The prototype demo presentation and the conclusion of the final talk.</li>
+              <li>Ideas I brought to the team: mapping columns to literature concepts, planning validation early, checking features by asset class, and preferring a simpler model engineers can explain.</li>
+            </ul>
+          </div>
+          <div class="card contrib reveal d1">
+            <h3><span class="badge neutral">Team</span>Built by others</h3>
+            <ul>
+              <li>Alternative models from the other two sub-teams, and the shared data pipeline.</li>
+              <li>The final prototype model selected on the time-based test.</li>
+              <li>An interactive demo for engineers to explore one asset's risk curve, which I suggested and a teammate built.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container two-col">
+        <div>
+          <h2 class="reveal">Challenges and limits</h2>
+          <ul class="prose reveal">
+            <li><strong>No answer key.</strong> The main dataset had no ground truth, so every claim had to be checked indirectly.</li>
+            <li><strong>Rare failures.</strong> Some asset classes had very few failures, which makes their estimates uncertain.</li>
+            <li><strong>Optimistic first results.</strong> In-sample scores looked far better than performance on new assets, until the evaluation was rebuilt.</li>
+            <li><strong>Synthetic data.</strong> Conclusions need to be repeated on real failure records.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reveal">Where it applies</h2>
+          <ul class="prose reveal">
+            <li><strong>Maintenance planning:</strong> rank assets by risk instead of by age alone.</li>
+            <li><strong>Replacement budgets:</strong> forecast failures 1, 5 and 10 years ahead.</li>
+            <li><strong>Explaining risk:</strong> show engineers which local factors push an asset's risk up.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">Technical details</h2>
+        <p class="lead reveal">For reviewers who want the method.</p>
+        <div class="tech-details">
+          <details class="disclosure reveal">
+            <summary><span class="t">Model formulation</span><span class="d">How the three stages fit together</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <ul>
+                <li><strong>Stage 0:</strong> a left-truncation-aware Weibull model fitted separately for each asset class, since assets enter observation at different ages.</li>
+                <li><strong>Stage 1:</strong> gradient boosting trained on a person-period expansion (one row per asset per year at risk). Age is excluded so that only the Weibull models ageing.</li>
+                <li><strong>Stage 2:</strong> a complementary log-log GLM with the Weibull cumulative hazard as a fixed offset: <code>h(t | x) = H₀(t) · exp(α + β · r(x))</code>. This is a proportional-hazards model with a Weibull baseline (Prentice and Gloeckler, 1978), so the Weibull shape is never altered.</li>
+                <li>A ridge-penalty fallback handles complete separation in classes with very few failures.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Evaluation design</span><span class="d">Avoiding leakage and optimistic numbers</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <ul>
+                <li>Asset-level train/test split, so no asset appears on both sides.</li>
+                <li>The combiner is fitted on 5-fold out-of-fold scores, not in-sample scores.</li>
+                <li>A future-year test checks forecasting, not just ranking.</li>
+                <li>Discrimination (concordance), calibration (expected/observed), Brier score and bootstrap confidence intervals are all reported.</li>
+                <li>Missing-value medians come from the training data only.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Bugs found and fixed</span><span class="d">Why I corrected my own report</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <ul>
+                <li>The baseline used a constant risk score, which made every model look better than it was. It now uses an age-dependent forward hazard.</li>
+                <li>Risk scores were passed to the concordance function with the wrong sign, so better models scored lower.</li>
+                <li>One baseline score used the asset's exit age, which leaked the outcome.</li>
+                <li>Imputation medians were computed on the full dataset, leaking test information.</li>
+              </ul>
+              <p>After the fixes I re-ran every comparison and issued a correction to the client.</p>
+            </div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Models compared</span><span class="d">Alternatives that also keep the Weibull form</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <p>Weibull accelerated failure time (AFT), a neural network producing a risk score on top of a Weibull baseline, a network predicting Weibull parameters for each asset, gradient boosting on the Weibull likelihood, and an XGBoost-Cox stack. Models were ranked on a composite of discrimination, calibration, Brier score and stability across asset classes, not on one metric.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-nav">
+        <a class="card interactive" href="../#projects"><small>Back</small><strong>All projects</strong></a>
+        <a class="card interactive" href="ai-image-detection.html"><small>Next project</small><strong>AI-Generated Image Detection →</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><span>© <span data-year>2026</span> Irosha Ranaweera</span><a href="../#contact">Get in touch</a></div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

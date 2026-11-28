@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Incident Response Assistant (RAG) · Irosha Ranaweera</title>
+  <meta name="description" content="A fully local retrieval-augmented generation assistant for cyber incident response, built on 4,770 chunks from nine trusted sources with Llama 3.1 8B via Ollama.">
+  <meta property="og:title" content="Cyber Incident Response Assistant (RAG) · Irosha Ranaweera">
+  <meta property="og:description" content="Local RAG over NIST, CISA, MITRE ATT&amp;CK and more, with cited answers.">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307111f'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-weight='700' font-size='14' fill='%2356c8f5' text-anchor='middle'%3EIR%3C/text%3E%3C/svg%3E">
+  <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);return;}}catch(e){}d.setAttribute('data-theme',window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../" aria-label="Irosha Ranaweera, home"><span class="brand-mark">IR<span>.</span></span><span>Irosha Ranaweera</span></a>
+      <nav class="nav" aria-label="Main">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../#projects">Projects</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="../#skills">Skills</a></li>
+          <li><a href="../#education">Education</a></li>
+          <li><a href="../#about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <a class="btn btn-sm btn-contact" href="../#contact">Contact</a>
+          <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="nav-links" aria-expanded="false" aria-label="Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <p class="crumb"><a href="../#projects">← All projects</a></p>
+        <div class="badges reveal"><span class="badge">Individual project</span><span class="badge neutral">Generative AI</span><span class="badge neutral">LLM application</span></div>
+        <h1 class="reveal">Cyber Incident Response Assistant</h1>
+        <p class="summary reveal d1">When a security incident happens, responders need clear, trustworthy guidance quickly. I built a retrieval-augmented assistant that answers their questions from vetted security sources, cites them, and runs entirely on a local machine.</p>
+        <dl class="meta-grid reveal d2">
+          <div><dt>Context</dt><dd>Postgraduate project, Adelaide University</dd></div>
+          <div><dt>My role</dt><dd>Sole developer and author</dd></div>
+          <div><dt>Timeline</dt><dd>March – May 2026</dd></div>
+          <div><dt>Stack</dt><dd>Python, ChromaDB, Sentence Transformers, Ollama</dd></div>
+        </dl>
+        <div class="btn-row reveal d2">
+          <a class="btn" href="https://github.com/Irosha-Ranaweera/cyber-incident-response-rag">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub
+          </a>
+          <a class="btn" href="../assets/docs/cyber-incident-rag-report.pdf" data-optional-file="../assets/docs/cyber-incident-rag-report.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <div class="brief">
+          <div class="card reveal"><span class="k">The problem</span><p>Incident-response guidance is spread across many sources and formats. General chatbots can sound confident without citing anything, and pasting incident details into a cloud service may not be acceptable.</p></div>
+          <div class="card reveal d1"><span class="k">The approach</span><p>Index trusted sources, retrieve the passages most relevant to each question, rank authoritative ones higher, and have a local LLM answer only from those passages, citing each one.</p></div>
+          <div class="card reveal d2"><span class="k">The outcome</span><p>A working local assistant with source-cited answers, plus an honest evaluation of where it is reliable and where it still adds unsupported advice.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">Key results</h2>
+        <p class="lead reveal">Scores from 0 to 1 are RAGAS-style metrics averaged over ten practitioner-style questions.</p>
+        <div class="kpis">
+          <div class="card kpi reveal"><b>4,770</b><span>document chunks indexed from 9 trusted sources</span></div>
+          <div class="card kpi reveal d1"><b>0.42 → 0.63</b><span>faithfulness to sources, after design changes</span></div>
+          <div class="card kpi reveal d2"><b>0.64</b><span>context relevancy of retrieved passages</span></div>
+          <div class="card kpi reveal d3"><b>100% local</b><span>no incident data leaves the machine</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">How it works</h2>
+        <p class="lead reveal">Two flows: building the knowledge base once, then answering each question.</p>
+        <div class="card diagram reveal">
+          <svg viewBox="0 0 900 330" role="img" aria-label="Architecture: sources are cleaned, chunked, embedded and stored in ChromaDB; a question is embedded, the top three chunks are retrieved and reranked, and Llama 3.1 8B generates a cited answer">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+            <text class="group-label" x="10" y="20">Build the knowledge base (offline)</text>
+            <g class="node"><rect x="10" y="34" width="150" height="70" rx="12"/><text x="85" y="64" text-anchor="middle">9 sources</text><text class="sub" x="85" y="83" text-anchor="middle">NIST, CISA, MITRE…</text></g>
+            <g class="node"><rect x="200" y="34" width="150" height="70" rx="12"/><text x="275" y="64" text-anchor="middle">Clean and chunk</text><text class="sub" x="275" y="83" text-anchor="middle">dedupe, balance</text></g>
+            <g class="node"><rect x="390" y="34" width="170" height="70" rx="12"/><text x="475" y="64" text-anchor="middle">Embed</text><text class="sub" x="475" y="83" text-anchor="middle">mpnet, 768 dimensions</text></g>
+            <g class="node hl"><rect x="600" y="34" width="150" height="70" rx="12"/><text x="675" y="64" text-anchor="middle">ChromaDB</text><text class="sub" x="675" y="83" text-anchor="middle">4,770 vectors</text></g>
+            <path class="edge" d="M160 69H198M350 69H388M560 69H598" marker-end="url(#ah)"/>
+            <text class="group-label" x="10" y="160">Answer a question (online)</text>
+            <g class="node"><rect x="10" y="174" width="130" height="70" rx="12"/><text x="75" y="204" text-anchor="middle">Question</text><text class="sub" x="75" y="223" text-anchor="middle">from a responder</text></g>
+            <g class="node"><rect x="170" y="174" width="140" height="70" rx="12"/><text x="240" y="204" text-anchor="middle">Retrieve top 3</text><text class="sub" x="240" y="223" text-anchor="middle">cosine similarity</text></g>
+            <g class="node"><rect x="340" y="174" width="150" height="70" rx="12"/><text x="415" y="204" text-anchor="middle">Rerank</text><text class="sub" x="415" y="223" text-anchor="middle">60% match, 40% authority</text></g>
+            <g class="node hl"><rect x="520" y="174" width="160" height="70" rx="12"/><text x="600" y="204" text-anchor="middle">Llama 3.1 8B</text><text class="sub" x="600" y="223" text-anchor="middle">local, via Ollama</text></g>
+            <g class="node"><rect x="710" y="174" width="180" height="70" rx="12"/><text x="800" y="204" text-anchor="middle">Answer + citations</text><text class="sub" x="800" y="223" text-anchor="middle">2–3 points, [Source N]</text></g>
+            <path class="edge" d="M140 209H168M310 209H338M490 209H518M680 209H708" marker-end="url(#ah)"/>
+            <path class="edge" d="M675 104V140H240V172" stroke-dasharray="4 5" marker-end="url(#ah)"/>
+            <path class="flow" d="M140 209H168M310 209H338M490 209H518M680 209H708"/>
+            <path class="flow" d="M160 69H198M350 69H388M560 69H598"/>
+            <text class="sub" x="460" y="134" text-anchor="middle" fill="currentColor" style="fill:var(--text-3);font:500 11px Inter,sans-serif">search</text>
+            <text x="450" y="300" text-anchor="middle" style="fill:var(--text-3);font:500 12px Inter,sans-serif">Answers must use only the retrieved passages and cite each claim.</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">What the knowledge base contains</h2>
+        <p class="lead reveal">Sources were chosen for authority and practical guidance, then deduplicated and balanced.</p>
+        <div class="card chart reveal" data-chart="segbar">
+          <div class="chart-head"><div><p class="chart-title">Chunks by source</p><p class="chart-sub">4,770 chunks in total</p></div></div>
+          <script type="application/json">{"parts":[
+            {"name":"CISA advisories","value":1682,"color":"#338ced"},
+            {"name":"MITRE ATT&CK","value":1431,"color":"#e76624"},
+            {"name":"Security Stack Exchange","value":866,"color":"#00a888"},
+            {"name":"NIST SP 800-61r2","value":368,"color":"#d28e05"},
+            {"name":"Microsoft Security","value":212,"color":"#e24d8b"},
+            {"name":"NCSC, OWASP, SANS, ENISA","value":211,"color":"#8a99a9"}]}</script>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">Design changes that mattered</h2>
+        <p class="lead reveal">I changed one part of the system at a time and measured the effect. A stronger embedding model and a larger local LLM improved faithfulness the most.</p>
+        <div class="card chart reveal" data-chart="bars">
+          <div class="chart-head"><div><p class="chart-title">Scores by configuration</p><p class="chart-sub">Embedding model + generation model. Higher is better.</p></div></div>
+          <script type="application/json">{"max":1,"decimals":2,
+            "legend":[{"name":"MiniLM + Mistral (first)","color":"series-base"},{"name":"mpnet + Llama 3.2 3B","color":"series-2"},{"name":"mpnet + Llama 3.1 8B (final)","color":"series-1"}],
+            "groups":[
+              {"label":"Faithfulness: is the answer supported by the passages?","rows":[{"name":"First","value":0.4212,"cls":"base"},{"name":"Middle","value":0.5023,"cls":"s2"},{"name":"Final","value":0.6296}]},
+              {"label":"Answer relevancy: does it address the question?","rows":[{"name":"First","value":0.7962,"cls":"base"},{"name":"Middle","value":0.6398,"cls":"s2"},{"name":"Final","value":0.6511}]},
+              {"label":"Context relevancy: are the retrieved passages on topic?","rows":[{"name":"First","value":0.5585,"cls":"base"},{"name":"Middle","value":0.6374,"cls":"s2"},{"name":"Final","value":0.6374}]}]}</script>
+        </div>
+        <div class="note reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p>Not every score went up. Answer relevancy fell after the change, and the same LLM with no retrieval scored higher on it (0.72 vs 0.65), because it could answer freely from general knowledge. But it cannot cite evidence. For incident response, I judged grounded, citable answers to be worth that trade.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">One question, start to finish</h2>
+        <p class="lead reveal">Based on evaluation question Q02 about ransomware response. The question wording is paraphrased.</p>
+        <div class="stepper reveal" data-stepper>
+          <ol class="step-list" role="tablist" aria-label="Query walkthrough">
+            <li><button class="step-btn" role="tab" id="st1" aria-controls="sp1" type="button">The question</button></li>
+            <li><button class="step-btn" role="tab" id="st2" aria-controls="sp2" type="button">Retrieve</button></li>
+            <li><button class="step-btn" role="tab" id="st3" aria-controls="sp3" type="button">Rerank</button></li>
+            <li><button class="step-btn" role="tab" id="st4" aria-controls="sp4" type="button">Generate</button></li>
+            <li><button class="step-btn" role="tab" id="st5" aria-controls="sp5" type="button">Evaluate</button></li>
+          </ol>
+          <div>
+            <div class="card step-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><h3>The question</h3><p>A responder describes a ransomware infection and asks what to do first. Questions were written as realistic practitioner scenarios, not as lookups of a named document.</p></div>
+            <div class="card step-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><h3>Retrieve</h3><p>The question is embedded with the same model as the documents, and ChromaDB returns the three closest chunks. For this question they came from CISA and Microsoft Security ransomware guidance, the best retrieval result in the evaluation.</p></div>
+            <div class="card step-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><h3>Rerank</h3><p>Chunks are reordered by a weighted score: 60% semantic similarity and 40% source authority. When several chunks match, authoritative sources such as NIST and CISA rise to the top.</p></div>
+            <div class="card step-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><h3>Generate</h3><p>Llama 3.1 8B receives the passages with strict rules: use only the context, cite every claim as [Source N], answer only the question asked, and give 2–3 concise points. Here the answer correctly put isolation and network disconnection first.</p></div>
+            <div class="card step-panel" role="tabpanel" id="sp5" aria-labelledby="st5" hidden><h3>Evaluate</h3><p>Each answer is scored for faithfulness, answer relevancy and context relevancy by a local LLM judge, then checked by hand. Two other questions (Q06 and Q08) showed the main weakness: plausible advice that the passages did not fully support.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container two-col">
+        <div>
+          <h2 class="reveal">Limitations</h2>
+          <ul class="prose reveal">
+            <li><strong>Hallucination is reduced, not removed.</strong> Faithfulness ranged from 0.24 to 1.00 across questions.</li>
+            <li><strong>Small evaluation set.</strong> Ten questions and an LLM judge give a first signal, not a definitive score.</li>
+            <li><strong>Coverage gaps.</strong> Little material on industrial control systems, small organisations or sector-specific rules. Some sources describe attacks better than they describe response steps.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reveal">Where it applies</h2>
+          <ul class="prose reveal">
+            <li><strong>Security operations:</strong> fast, cited first steps for analysts during an incident.</li>
+            <li><strong>Sensitive environments:</strong> fully local, so incident details never go to an external API.</li>
+            <li><strong>Next steps:</strong> stronger citation checks, answer verification and a larger judge model.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container">
+        <h2 class="reveal">Technical details</h2>
+        <div class="tech-details">
+          <details class="disclosure reveal">
+            <summary><span class="t">Retrieval and generation settings</span><span class="d">Models, search and prompt rules</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner"><ul>
+              <li>Embeddings: <code>multi-qa-mpnet-base-cos-v1</code> (768 dimensions), replacing <code>all-MiniLM-L6-v2</code> (384).</li>
+              <li>Vector store: ChromaDB with cosine similarity; top 3 chunks per question.</li>
+              <li>Reranking: 0.6 × similarity + 0.4 × source-authority weight.</li>
+              <li>Generation: <code>llama3.1:8b</code> through Ollama. Mistral and <code>llama3.2:3b</code> were tested and were less reliable.</li>
+              <li>Prompt rules: base every statement on the passages, cite each claim, add no outside knowledge, answer only the question, 2–3 bullet points.</li>
+            </ul></div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Evaluation method</span><span class="d">Reference-free metrics with a local judge</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner"><p>RAGAS-style metrics, computed with a local LLM so no data left the machine. Timeouts, retries and fallbacks were tuned to keep scoring stable. Final means (standard deviation): faithfulness 0.63 (0.27), answer relevancy 0.65 (0.14), context relevancy 0.64 (0.07). A no-retrieval baseline was compared on answer relevancy only, since faithfulness and context relevancy do not apply without retrieved context.</p></div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Engineering</span><span class="d">Reusable components</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner"><p>Separate, reusable modules for data collection, ingestion, chunking, embedding with caching, retrieval and answer generation, with notebooks for each stage from collection to analysis.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="container case-nav">
+        <a class="card interactive" href="ai-image-detection.html"><small>Previous project</small><strong>← AI-Generated Image Detection</strong></a>
+        <a class="card interactive" href="speecht5-tts.html"><small>Next project</small><strong>Fine-Tuning SpeechT5 →</strong></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><span>© <span data-year>2026</span> Irosha Ranaweera</span><a href="../#contact">Get in touch</a></div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
