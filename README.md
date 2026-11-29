@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript with no framework or build step. GitHub Pages ser
 | `assets/css/style.css` | Design system: colour tokens (dark and light), components, layouts |
 | `assets/js/main.js` | Theme switch, menu, scroll reveal, filters, stepper, charts, optional files |
 | `assets/audio/` | Audio samples for the SpeechT5 project |
-| `assets/docs/` | Optional PDFs (CV, reports). Links appear automatically when a file exists |
+| `assets/docs/` | Project report PDFs. Links appear automatically when a file exists. The CV is shared on request by email |
 | `404.html` | Not-found page |
 
 ## Adding a project
