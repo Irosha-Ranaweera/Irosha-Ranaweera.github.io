@@ -12,13 +12,12 @@ Plain HTML, CSS and JavaScript with no framework or build step. GitHub Pages ser
 | `projects/*.html` | One case-study page per project |
 | `assets/css/style.css` | Design system: colour tokens (dark and light), components, layouts |
 | `assets/js/main.js` | Theme switch, menu, scroll reveal, filters, stepper, charts, optional files |
-| `assets/audio/` | Audio samples for the SpeechT5 project |
-| `assets/docs/` | Project report PDFs. Links appear automatically when a file exists. The CV is shared on request by email |
+| `assets/audio/` | Audio sample for the SpeechT5 project |
 | `404.html` | Not-found page |
 
 ## Adding a project
 
-1. Copy an existing page in `projects/` and change the text. Each page follows the same order: summary, key results, how it works, results, contribution, limitations, technical details.
+1. Copy an existing page in `projects/` and change the text. Each page follows the same order: summary, problem, approach and contribution. Results, reports and technical details are not published for now. The CV is shared on request by email.
 2. Add a card to the `project-grid` in `index.html` (or a `<details class="disclosure">` under "More projects"). Set `data-cats` to one or more of `ml`, `genai`, `cv`, `industry` so the filters include it.
 3. Update the "projects" count in the stats strip.
 

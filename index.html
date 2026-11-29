@@ -105,7 +105,7 @@
             <button class="filter" type="button" data-filter="cv" aria-pressed="false">Computer vision</button>
             <button class="filter" type="button" data-filter="industry" aria-pressed="false">Industry</button>
           </div>
-          <p>Each project page starts with a plain-language summary, then goes into the method, results and limitations for technical readers.</p>
+          <p>Each project page gives a plain-language summary of the problem, the approach and my contribution.</p>
         </div>
         <p class="visually-hidden" id="project-status" aria-live="polite"></p>
 
@@ -224,18 +224,14 @@
                   <li><strong>Honest result:</strong> both reward models stayed close to chance (about 0.52–0.53 accuracy), so the preference signal was weak. DPO moved OPT-1.3B's reward score only slightly (0.449 → 0.469).</li>
                   <li><strong>What it showed:</strong> alignment methods need far more, and cleaner, preference data than small experiments provide, and small models gain little from them.</li>
                 </ul>
-                <ul class="tags"><li>PyTorch</li><li>Hugging Face TRL</li><li>LoRA</li><li>DPO</li></ul>
-                <p style="margin:14px 0 0"><a class="btn btn-sm" href="assets/docs/llm-alignment-rlhf-report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></p>
-              </div>
+                <ul class="tags"><li>PyTorch</li><li>Hugging Face TRL</li><li>LoRA</li><li>DPO</li></ul>              </div>
             </details>
 
             <details class="disclosure reveal" data-cats="genai">
               <summary><span class="t">Bias and Fairness in LLM Decision-Making</span><span class="d">Individual project · do open-source LLMs judge phishing risk differently by demographic?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
               <div class="inner">
                 <p>Asked several open-source LLMs from different providers to predict how vulnerable generated personas were to phishing, through a structured prompting pipeline. Then tested statistically whether the predictions shifted with gender, age, education or location, rather than with behavioural evidence.</p>
-                <ul class="tags"><li>LLM evaluation</li><li>Prompt pipelines</li><li>Statistical testing</li><li>Responsible AI</li></ul>
-                <p style="margin:14px 0 0"><a class="btn btn-sm" href="assets/docs/llm-bias-fairness-report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a></p>
-              </div>
+                <ul class="tags"><li>LLM evaluation</li><li>Prompt pipelines</li><li>Statistical testing</li><li>Responsible AI</li></ul>              </div>
             </details>
 
             <details class="disclosure reveal" data-cats="ml cv">

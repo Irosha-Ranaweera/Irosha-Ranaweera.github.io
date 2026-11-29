@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI-Generated Image Detection · Irosha Ranaweera</title>
-  <meta name="description" content="A ResNet18 classifier with Efficient Channel Attention that separates real photos from AI-generated images: 91.08% test accuracy on 21,776 held-out images.">
+  <meta name="description" content="A ResNet18 classifier with Efficient Channel Attention that separates real photos from AI-generated images.">
   <meta property="og:title" content="AI-Generated Image Detection · Irosha Ranaweera">
   <meta property="og:description" content="ResNet18 + Efficient Channel Attention for real vs AI-generated images.">
   <meta property="og:type" content="article">
@@ -56,9 +56,6 @@
               <a class="btn" href="https://github.com/Irosha-Ranaweera/ai-image-detection-generalization">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code on GitHub
               </a>
-              <a class="btn" href="../assets/docs/ai-image-detection-report.pdf" data-optional-file="../assets/docs/ai-image-detection-report.pdf" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Full report (PDF)
-              </a>
             </div>
           </div>
           <figure class="case-visual reveal d1">
@@ -87,141 +84,6 @@
           <div class="card reveal"><span class="k">The problem</span><p>AI tools now produce images that pass as real photographs. Platforms need a detector that flags them without wrongly accusing genuine photos.</p></div>
           <div class="card reveal d1"><span class="k">The solution</span><p>A pretrained ResNet18 with a lightweight Efficient Channel Attention (ECA) module, compared with the same network without it under identical training.</p></div>
           <div class="card reveal d2"><span class="k">My contribution</span><p>Sole developer: data checks, both models, experiments, evaluation and report. Selected for a university stage presentation.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">Key results</h2>
-        <p class="lead reveal">On 21,776 test images the models never saw during training or tuning.</p>
-        <div class="kpis">
-          <div class="card kpi reveal"><b>91.08%</b><span>accuracy, up from 83.20% for the baseline</span></div>
-          <div class="card kpi reveal d1"><b>97.45%</b><span>ROC-AUC, up from 94.91%</span></div>
-          <div class="card kpi reveal d2"><b>54% fewer</b><span>real photos wrongly flagged (3,388 → 1,545)</span></div>
-          <div class="card kpi reveal d3"><b>112,185</b><span>images used for training, validation and testing</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">Results</h2>
-        <p class="lead reveal">Attention clearly helped in the final controlled comparison, but not in every training setup, so I report every run.</p>
-        <div class="two-col">
-          <div class="card chart reveal" data-chart="bars">
-            <div class="chart-head"><div><p class="chart-title">Final run: test-set metrics</p><p class="chart-sub">Higher is better. AI-generated images are the positive class.</p></div></div>
-            <script type="application/json">{"max":100,"unit":"%","decimals":2,
-              "legend":[{"name":"ResNet18 baseline","color":"series-base"},{"name":"ResNet18 + ECA","color":"series-1"}],
-              "groups":[
-                {"label":"Accuracy","rows":[{"name":"Baseline","value":83.20,"cls":"base"},{"name":"+ ECA","value":91.08}]},
-                {"label":"Precision","rows":[{"name":"Baseline","value":74.94,"cls":"base"},{"name":"+ ECA","value":86.62}]},
-                {"label":"Recall","rows":[{"name":"Baseline","value":97.40,"cls":"base"},{"name":"+ ECA","value":96.17}]},
-                {"label":"F1 score","rows":[{"name":"Baseline","value":84.70,"cls":"base"},{"name":"+ ECA","value":91.15}]},
-                {"label":"ROC-AUC","rows":[{"name":"Baseline","value":94.91,"cls":"base"},{"name":"+ ECA","value":97.45}]}]}</script>
-          </div>
-          <div class="card chart reveal d1" data-chart="dumbbell">
-            <div class="chart-head"><div><p class="chart-title">Accuracy across all runs</p><p class="chart-sub">The highlighted row is the final controlled comparison.</p></div></div>
-            <script type="application/json">{"domain":[70,94],"ticks":[70,75,80,85,90],"unit":"%","decimals":1,"tickDecimals":0,
-              "legend":[{"name":"ResNet18 baseline","color":"series-base"},{"name":"ResNet18 + ECA","color":"series-1"}],
-              "rows":[
-                {"name":"Exp. 1","sub":"classifier only","base":83.04,"main":84.00},
-                {"name":"Exp. 2","sub":"layer 4, 5 epochs","base":86.37,"main":89.84},
-                {"name":"Exp. 3","sub":"early stopping","base":87.67,"main":86.36},
-                {"name":"Exp. 4","sub":"layer 4, 10 epochs","base":90.27,"main":83.44},
-                {"name":"Grid search","sub":"best of each","base":88.02,"main":87.04},
-                {"name":"Exp. 5","sub":"FFT input only","base":71.60},
-                {"name":"Final run","sub":"layer 4, 5 epochs","base":83.20,"main":91.08,"final":true}]}</script>
-            <div data-chart-body></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container two-col">
-        <div>
-          <h2 class="reveal">Limitations</h2>
-          <ul class="prose reveal">
-            <li>Tested on held-out images from the same dataset, not on new datasets or newer image generators.</li>
-            <li>The benefit of attention changed with the training setup.</li>
-            <li>No threshold tuning or probability calibration yet.</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="reveal">Next steps and uses</h2>
-          <ul class="prose reveal">
-            <li>Test across unseen generators; try a two-branch RGB and frequency model.</li>
-            <li>Use as a first screen for content moderation or fact-checking, with human review.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">Technical details</h2>
-        <p class="lead reveal">For reviewers who want the method.</p>
-        <div class="tech-details">
-          <details class="disclosure reveal">
-            <summary><span class="t">Model architecture</span><span class="d">ResNet18 with Efficient Channel Attention</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner">
-              <div class="card diagram">
-                <svg viewBox="0 0 900 300" role="img" aria-label="Diagram of ResNet18 with Efficient Channel Attention: input image, frozen early layers, fine-tuned layer 4, ECA module, classifier, real or AI-generated output">
-                  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
-                  <g class="node"><rect x="10" y="40" width="120" height="76" rx="12"/><text x="70" y="72" text-anchor="middle">Input image</text><text class="sub" x="70" y="92" text-anchor="middle">224 × 224 RGB</text></g>
-                  <g class="node"><rect x="170" y="40" width="170" height="76" rx="12"/><text x="255" y="72" text-anchor="middle">ResNet18 layers 1–3</text><text class="sub" x="255" y="92" text-anchor="middle">pretrained, frozen</text></g>
-                  <g class="node"><rect x="380" y="40" width="140" height="76" rx="12"/><text x="450" y="72" text-anchor="middle">Layer 4</text><text class="sub" x="450" y="92" text-anchor="middle">fine-tuned</text></g>
-                  <g class="node hl"><rect x="560" y="40" width="130" height="76" rx="12"/><text x="625" y="72" text-anchor="middle">ECA module</text><text class="sub" x="625" y="92" text-anchor="middle">channel attention</text></g>
-                  <g class="node"><rect x="730" y="40" width="160" height="76" rx="12"/><text x="810" y="72" text-anchor="middle">Classifier</text><text class="sub" x="810" y="92" text-anchor="middle">real or AI-generated</text></g>
-                  <path class="edge" d="M130 78H168M340 78H378M520 78H558M690 78H728" marker-end="url(#ah)"/>
-                  <path class="flow" d="M130 78H168M340 78H378M520 78H558M690 78H728"/>
-                  <text class="group-label" x="625" y="160" text-anchor="middle">Inside the ECA module</text>
-                  <path class="edge" d="M625 116V146" stroke-dasharray="3 4"/>
-                  <g class="node"><rect x="300" y="190" width="150" height="64" rx="10"/><text x="375" y="218" text-anchor="middle">Average each channel</text><text class="sub" x="375" y="236" text-anchor="middle">global pooling</text></g>
-                  <g class="node"><rect x="480" y="190" width="150" height="64" rx="10"/><text x="555" y="218" text-anchor="middle">1D convolution</text><text class="sub" x="555" y="236" text-anchor="middle">neighbouring channels</text></g>
-                  <g class="node"><rect x="660" y="190" width="110" height="64" rx="10"/><text x="715" y="218" text-anchor="middle">Sigmoid</text><text class="sub" x="715" y="236" text-anchor="middle">weights 0–1</text></g>
-                  <g class="node hl"><rect x="800" y="190" width="90" height="64" rx="10"/><text x="845" y="218" text-anchor="middle">Reweight</text><text class="sub" x="845" y="236" text-anchor="middle">channels</text></g>
-                  <path class="edge" d="M450 222H478M630 222H658M770 222H798" marker-end="url(#ah)"/>
-                </svg>
-              </div>
-              <p>ECA adds very few parameters because it uses one small 1D convolution instead of fully connected layers.</p>
-            </div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">Data and pipeline</span><span class="d">From raw images to a fair comparison</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><ol>
-              <li>Checked all 112,185 DeepDetect-2025 images: no corrupted files or duplicates; 46% AI-generated, 54% real.</li>
-              <li>Split into 72,328 training, 18,081 validation and 21,776 test images. The test set was used once, for the final numbers.</li>
-              <li>Resized to 224 × 224 with ImageNet normalisation; flips and rotations on training images only.</li>
-              <li>Trained both models with identical settings on a Kaggle GPU, with every setting read from environment variables.</li>
-              <li>Compared with standard metrics, confusion matrices and a McNemar test, then inspected Grad-CAM maps and error cases.</li>
-            </ol></div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">Confusion matrices</span><span class="d">Where the errors went, before and after</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner">
-              <div class="card chart" data-chart="cm">
-                <script type="application/json">{"labels":["AI-generated","real"],
-                  "cellNames":{"tp":"AI image caught","fn":"AI image missed","fp":"real photo flagged","tn":"real photo passed"},
-                  "states":{"ResNet18 baseline":{"tp":10129,"fn":270,"fp":3388,"tn":7989},
-                            "ResNet18 + ECA":{"tp":10001,"fn":398,"fp":1545,"tn":9832}}}</script>
-              </div>
-              <p>The baseline caught slightly more AI images (recall 97.4% vs 96.2%) but flagged far more real photos. Wrongly accusing real photos damages trust, so ECA's balance is the more useful one.</p>
-            </div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">Training and statistical testing</span><span class="d">Configuration and significance</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><ul>
-              <li>ImageNet-pretrained ResNet18; layers 1–3 frozen; layer 4, ECA and the classifier trained for 5 epochs (batch 32, learning rate 5 × 10⁻⁵, cross-entropy).</li>
-              <li>McNemar's test on paired predictions: ECA was right where the baseline was wrong on 2,098 images, and the reverse on 383 (p = 2.72 × 10⁻²⁸⁵). This shows the models differ on this test set, not that the gain carries over to other data.</li>
-              <li>Exp. 2 and the final run used the same settings yet gained 3.5 and 7.9 points, so the size of the gain varies between runs. The repository README reports Exp. 2.</li>
-            </ul></div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">Interpretability</span><span class="d">Grad-CAM and frequency analysis</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><p>In correct predictions, Grad-CAM often highlighted meaningful regions such as eyes, mouth and skin texture; in errors, background, lighting or hair. Frequency-only (FFT) input reached 71.6% accuracy, weaker than RGB. Example images are not shown here because the dataset contains photographs of people's faces.</p></div>
-          </details>
         </div>
       </div>
     </section>
