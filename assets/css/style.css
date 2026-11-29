@@ -387,6 +387,11 @@ a.card:hover .go { background: var(--accent); border-color: var(--accent); color
 .edu-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: 0.92rem; }
 .edu-card dt { color: var(--text-3); }
 .edu-card dd { margin: 0; color: var(--text); font-weight: 500; }
+.member-row { margin-top: 18px; padding: 16px 24px; display: flex; align-items: center; gap: 14px; }
+.member-row svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; }
+.member-row p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.member-label { color: var(--text-3); font-size: 0.88rem; font-weight: 600; }
+.member-row strong { font-family: var(--font-head); font-weight: 700; color: var(--text); }
 
 /* About */
 .about-grid { display: grid; gap: 28px; }
