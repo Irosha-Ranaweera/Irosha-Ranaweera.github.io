@@ -8,7 +8,6 @@
      [data-optional-file]       link shown only if the file exists (CV, reports)
      [data-stepper]             step-by-step workflow
      [data-chart]               chart rendered from a child <script type="application/json">
-     [data-weibull-demo]        illustrative survival-curve demo
      [data-waffle]              "n out of 100" grids from inline JSON
      [data-wave]                waveform player for an <audio> sample, peaks from inline JSON
 */
@@ -362,41 +361,6 @@
     else if (type === 'dumbbell') renderDumbbell(target, spec);
     else if (type === 'segbar') renderSegbar(target, spec);
     else if (type === 'cm') renderCM(target, spec);
-  });
-
-  /* ---------- Illustrative Weibull demo ---------- */
-  $all('[data-weibull-demo]').forEach(function (demo) {
-    var svg = demo.querySelector('svg');
-    var input = demo.querySelector('input[type="range"]');
-    var out = demo.querySelector('output');
-    var popPath = svg.querySelector('[data-pop]');
-    var locPath = svg.querySelector('[data-loc]');
-    var popRead = demo.querySelector('[data-read-pop]');
-    var locRead = demo.querySelector('[data-read-loc]');
-    var k = 2.6, lam = 45, age = 35, horizon = 10;
-    var X0 = 46, X1 = 584, Y0 = 18, Y1 = 262, T = 80;
-    function S(t, m) { return Math.exp(-Math.pow(t / lam, k) * m); }
-    // Cumulative probability of failure F(t) = 1 - S(t), plotted upwards from the x-axis.
-    function path(m) {
-      var d = '';
-      for (var t = 0; t <= T; t += 1) {
-        var x = X0 + t / T * (X1 - X0);
-        var y = Y1 - (1 - S(t, m)) * (Y1 - Y0);
-        d += (t ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
-      }
-      return d;
-    }
-    function pof(m) { return 1 - S(age + horizon, m) / S(age, m); }
-    function update() {
-      var m = Math.pow(2, Number(input.value));
-      out.textContent = '×' + m.toFixed(2);
-      locPath.setAttribute('d', path(m));
-      popRead.textContent = (pof(1) * 100).toFixed(1) + '%';
-      locRead.textContent = (pof(m) * 100).toFixed(1) + '%';
-    }
-    popPath.setAttribute('d', path(1));
-    input.addEventListener('input', update);
-    update();
   });
 
   /* ---------- Waffle: "n out of 100", filled in when scrolled into view ---------- */

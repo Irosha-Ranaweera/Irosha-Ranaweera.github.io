@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/style.css?v=20261128a">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261129a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,9 +84,9 @@
     <section class="case-section">
       <div class="container">
         <div class="brief">
-          <div class="card reveal"><span class="k">The problem</span><p>Fake images can spread misinformation, and people can no longer reliably spot them. Platforms need tools that flag likely AI-generated images without wrongly accusing real photographs.</p></div>
-          <div class="card reveal d1"><span class="k">The approach</span><p>Start from a proven image model (ResNet18), add Efficient Channel Attention so it can weight the features that matter most, then compare both under identical conditions.</p></div>
-          <div class="card reveal d2"><span class="k">The outcome</span><p>In the controlled comparison the attention model was clearly better, mostly because it flagged far fewer real photos by mistake. The project was selected for a university stage presentation.</p></div>
+          <div class="card reveal"><span class="k">The problem</span><p>AI tools now produce images that pass as real photographs. Platforms need a detector that flags them without wrongly accusing genuine photos.</p></div>
+          <div class="card reveal d1"><span class="k">The solution</span><p>A pretrained ResNet18 with a lightweight Efficient Channel Attention (ECA) module, compared with the same network without it under identical training.</p></div>
+          <div class="card reveal d2"><span class="k">My contribution</span><p>Sole developer: data checks, both models, experiments, evaluation and report. Selected for a university stage presentation.</p></div>
         </div>
       </div>
     </section>
@@ -94,7 +94,7 @@
     <section class="case-section">
       <div class="container">
         <h2 class="reveal">Key results</h2>
-        <p class="lead reveal">Measured on 21,776 test images the model never saw during training or tuning.</p>
+        <p class="lead reveal">On 21,776 test images the models never saw during training or tuning.</p>
         <div class="kpis">
           <div class="card kpi reveal"><b>91.08%</b><span>accuracy, up from 83.20% for the baseline</span></div>
           <div class="card kpi reveal d1"><b>97.45%</b><span>ROC-AUC, up from 94.91%</span></div>
@@ -106,38 +106,11 @@
 
     <section class="case-section">
       <div class="container">
-        <h2 class="reveal">How the model works</h2>
-        <p class="lead reveal">The early layers of a pretrained ResNet18 stay frozen. The last block is fine-tuned, and an ECA module learns which feature channels to amplify before the final decision.</p>
-        <div class="card diagram reveal">
-          <svg viewBox="0 0 900 300" role="img" aria-label="Diagram of ResNet18 with Efficient Channel Attention: input image, frozen early layers, fine-tuned layer 4, ECA module, classifier, real or AI-generated output">
-            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
-            <g class="node"><rect x="10" y="40" width="120" height="76" rx="12"/><text x="70" y="72" text-anchor="middle">Input image</text><text class="sub" x="70" y="92" text-anchor="middle">224 × 224 RGB</text></g>
-            <g class="node"><rect x="170" y="40" width="170" height="76" rx="12"/><text x="255" y="72" text-anchor="middle">ResNet18 layers 1–3</text><text class="sub" x="255" y="92" text-anchor="middle">pretrained, frozen</text></g>
-            <g class="node"><rect x="380" y="40" width="140" height="76" rx="12"/><text x="450" y="72" text-anchor="middle">Layer 4</text><text class="sub" x="450" y="92" text-anchor="middle">fine-tuned</text></g>
-            <g class="node hl"><rect x="560" y="40" width="130" height="76" rx="12"/><text x="625" y="72" text-anchor="middle">ECA module</text><text class="sub" x="625" y="92" text-anchor="middle">channel attention</text></g>
-            <g class="node"><rect x="730" y="40" width="160" height="76" rx="12"/><text x="810" y="72" text-anchor="middle">Classifier</text><text class="sub" x="810" y="92" text-anchor="middle">real or AI-generated</text></g>
-            <path class="edge" d="M130 78H168M340 78H378M520 78H558M690 78H728" marker-end="url(#ah)"/>
-            <path class="flow" d="M130 78H168M340 78H378M520 78H558M690 78H728"/>
-            <text class="group-label" x="625" y="160" text-anchor="middle">Inside the ECA module</text>
-            <path class="edge" d="M625 116V146" stroke-dasharray="3 4"/>
-            <g class="node"><rect x="300" y="190" width="150" height="64" rx="10"/><text x="375" y="218" text-anchor="middle">Average each channel</text><text class="sub" x="375" y="236" text-anchor="middle">global pooling</text></g>
-            <g class="node"><rect x="480" y="190" width="150" height="64" rx="10"/><text x="555" y="218" text-anchor="middle">1D convolution</text><text class="sub" x="555" y="236" text-anchor="middle">neighbouring channels</text></g>
-            <g class="node"><rect x="660" y="190" width="110" height="64" rx="10"/><text x="715" y="218" text-anchor="middle">Sigmoid</text><text class="sub" x="715" y="236" text-anchor="middle">weights 0–1</text></g>
-            <g class="node hl"><rect x="800" y="190" width="90" height="64" rx="10"/><text x="845" y="218" text-anchor="middle">Reweight</text><text class="sub" x="845" y="236" text-anchor="middle">channels</text></g>
-            <path class="edge" d="M450 222H478M630 222H658M770 222H798" marker-end="url(#ah)"/>
-          </svg>
-          <p class="diagram-caption">ECA adds only a handful of parameters, because it uses one small 1D convolution instead of fully connected layers.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">Results in detail</h2>
-        <p class="lead reveal">The two models were trained with the same data, settings and number of epochs. Only the attention module differs.</p>
+        <h2 class="reveal">Results</h2>
+        <p class="lead reveal">Attention clearly helped in the final controlled comparison, but not in every training setup, so I report every run.</p>
         <div class="two-col">
           <div class="card chart reveal" data-chart="bars">
-            <div class="chart-head"><div><p class="chart-title">Test-set metrics</p><p class="chart-sub">Higher is better. AI-generated images are the positive class.</p></div></div>
+            <div class="chart-head"><div><p class="chart-title">Final run: test-set metrics</p><p class="chart-sub">Higher is better. AI-generated images are the positive class.</p></div></div>
             <script type="application/json">{"max":100,"unit":"%","decimals":2,
               "legend":[{"name":"ResNet18 baseline","color":"series-base"},{"name":"ResNet18 + ECA","color":"series-1"}],
               "groups":[
@@ -147,80 +120,21 @@
                 {"label":"F1 score","rows":[{"name":"Baseline","value":84.70,"cls":"base"},{"name":"+ ECA","value":91.15}]},
                 {"label":"ROC-AUC","rows":[{"name":"Baseline","value":94.91,"cls":"base"},{"name":"+ ECA","value":97.45}]}]}</script>
           </div>
-          <div class="card chart reveal d1" data-chart="cm">
-            <div class="chart-head"><div><p class="chart-title">Before and after: where the errors went</p><p class="chart-sub">Switch models to compare the confusion matrices.</p></div></div>
-            <script type="application/json">{"labels":["AI-generated","real"],
-              "cellNames":{"tp":"AI image caught","fn":"AI image missed","fp":"real photo flagged","tn":"real photo passed"},
-              "states":{"ResNet18 baseline":{"tp":10129,"fn":270,"fp":3388,"tn":7989},
-                        "ResNet18 + ECA":{"tp":10001,"fn":398,"fp":1545,"tn":9832}}}</script>
+          <div class="card chart reveal d1" data-chart="dumbbell">
+            <div class="chart-head"><div><p class="chart-title">Accuracy across all runs</p><p class="chart-sub">The highlighted row is the final controlled comparison.</p></div></div>
+            <script type="application/json">{"domain":[70,94],"ticks":[70,75,80,85,90],"unit":"%","decimals":1,"tickDecimals":0,
+              "legend":[{"name":"ResNet18 baseline","color":"series-base"},{"name":"ResNet18 + ECA","color":"series-1"}],
+              "rows":[
+                {"name":"Exp. 1","sub":"classifier only","base":83.04,"main":84.00},
+                {"name":"Exp. 2","sub":"layer 4, 5 epochs","base":86.37,"main":89.84},
+                {"name":"Exp. 3","sub":"early stopping","base":87.67,"main":86.36},
+                {"name":"Exp. 4","sub":"layer 4, 10 epochs","base":90.27,"main":83.44},
+                {"name":"Grid search","sub":"best of each","base":88.02,"main":87.04},
+                {"name":"Exp. 5","sub":"FFT input only","base":71.60},
+                {"name":"Final run","sub":"layer 4, 5 epochs","base":83.20,"main":91.08,"final":true}]}</script>
+            <div data-chart-body></div>
           </div>
         </div>
-        <div class="note reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-          <p>The baseline caught slightly more AI images (recall 97.4% vs 96.2%), but by flagging far more real photos. Wrongly accusing real photos damages trust, so the attention model's balance is the more useful one. A McNemar test on the paired predictions confirmed the difference: ECA fixed 2,098 of the baseline's mistakes, while the baseline fixed 383 of ECA's.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">Every experiment, not just the best one</h2>
-        <p class="lead reveal">The headline result comes from the final controlled run. Across all paired runs, attention helped in some settings and not in others. That is why I report the full picture.</p>
-        <div class="card chart reveal" data-chart="dumbbell">
-          <div class="chart-head"><div><p class="chart-title">Test accuracy by experiment</p><p class="chart-sub">Each row is one training setup. The highlighted row is the final controlled comparison.</p></div></div>
-          <script type="application/json">{"domain":[70,94],"ticks":[70,75,80,85,90],"unit":"%","decimals":1,"tickDecimals":0,
-            "legend":[{"name":"ResNet18 baseline","color":"series-base"},{"name":"ResNet18 + ECA","color":"series-1"}],
-            "rows":[
-              {"name":"Exp. 1","sub":"classifier only, 10 epochs","base":83.04,"main":84.00},
-              {"name":"Exp. 2","sub":"layer 4 tuned, 5 epochs","base":86.37,"main":89.84},
-              {"name":"Exp. 3","sub":"layer 4, early stopping","base":87.67,"main":86.36},
-              {"name":"Exp. 4","sub":"layer 4 tuned, 10 epochs","base":90.27,"main":83.44},
-              {"name":"Grid search","sub":"best of each","base":88.02,"main":87.04},
-              {"name":"Exp. 5","sub":"frequency (FFT) input only","base":71.60},
-              {"name":"Final run","sub":"layer 4 tuned, 5 epochs","base":83.20,"main":91.08,"final":true}]}</script>
-          <div data-chart-body></div>
-          <details class="data-table">
-            <summary>Show as a table</summary>
-            <div class="table-wrap"><table>
-              <thead><tr><th>Experiment</th><th>Setup</th><th class="num">Baseline</th><th class="num">+ ECA</th></tr></thead>
-              <tbody>
-                <tr><td>Exp. 1</td><td>Classifier only, 10 epochs, LR 1e-4</td><td class="num">83.04%</td><td class="num">84.00%</td></tr>
-                <tr><td>Exp. 2</td><td>Layer 4 + classifier, 5 epochs, LR 5e-5</td><td class="num">86.37%</td><td class="num">89.84%</td></tr>
-                <tr><td>Exp. 3</td><td>Layer 4, early stopping (max 15)</td><td class="num">87.67%</td><td class="num">86.36%</td></tr>
-                <tr><td>Exp. 4</td><td>Layer 4 + classifier, 10 epochs</td><td class="num">90.27%</td><td class="num">83.44%</td></tr>
-                <tr><td>Grid search</td><td>Best configuration of each model</td><td class="num">88.02%</td><td class="num">87.04%</td></tr>
-                <tr><td>Exp. 5</td><td>FFT high-pass input, baseline only</td><td class="num">71.60%</td><td class="num">–</td></tr>
-                <tr><td>Final run</td><td>Layer 4 + classifier, 5 epochs, LR 5e-5</td><td class="num">83.20%</td><td class="num">91.08%</td></tr>
-              </tbody>
-            </table></div>
-          </details>
-        </div>
-        <p class="muted reveal" style="margin-top:16px;max-width:70ch">Exp. 2 and the final run used the same settings, yet the gain was 3.5 points in one and 7.9 in the other. Longer training and early stopping favoured the baseline. So channel attention can help, but the size of the gain depends on the training setup.</p>
-      </div>
-    </section>
-
-    <section class="case-section">
-      <div class="container">
-        <h2 class="reveal">The pipeline, step by step</h2>
-        <div class="stepper reveal" data-stepper>
-          <ol class="step-list" role="tablist" aria-label="Pipeline steps">
-            <li><button class="step-btn" role="tab" id="st1" aria-controls="sp1" type="button">Check the data</button></li>
-            <li><button class="step-btn" role="tab" id="st2" aria-controls="sp2" type="button">Split it fairly</button></li>
-            <li><button class="step-btn" role="tab" id="st3" aria-controls="sp3" type="button">Prepare the images</button></li>
-            <li><button class="step-btn" role="tab" id="st4" aria-controls="sp4" type="button">Train both models</button></li>
-            <li><button class="step-btn" role="tab" id="st5" aria-controls="sp5" type="button">Compare properly</button></li>
-            <li><button class="step-btn" role="tab" id="st6" aria-controls="sp6" type="button">Look inside</button></li>
-          </ol>
-          <div>
-            <div class="card step-panel" role="tabpanel" id="sp1" aria-labelledby="st1"><h3>Check the data</h3><p>Scanned all 112,185 images from the DeepDetect-2025 dataset: no corrupted files, no duplicates, mostly JPG and PNG, median size 256 × 256. The classes are close to balanced (46% AI-generated, 54% real).</p></div>
-            <div class="card step-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><h3>Split it fairly</h3><p>72,328 images for training, 18,081 for validation (model selection and tuning) and 21,776 for the final test. The test set was used only once, for the final numbers.</p></div>
-            <div class="card step-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><h3>Prepare the images</h3><p>Resized to 224 × 224 and normalised with ImageNet statistics. Random flips and rotations were applied to training images only, so validation and test images stay untouched.</p></div>
-            <div class="card step-panel" role="tabpanel" id="sp4" aria-labelledby="st4" hidden><h3>Train both models</h3><p>The same pretrained ResNet18 with and without ECA, trained with identical settings on a Kaggle GPU. Scripts read every setting from environment variables, so runs can be reproduced without editing code.</p></div>
-            <div class="card step-panel" role="tabpanel" id="sp5" aria-labelledby="st5" hidden><h3>Compare properly</h3><p>Accuracy, precision, recall, F1 and ROC-AUC, plus confusion matrices and a McNemar test on paired predictions, which checks whether two models really differ on the same images.</p></div>
-            <div class="card step-panel" role="tabpanel" id="sp6" aria-labelledby="st6" hidden><h3>Look inside</h3><p>Grad-CAM heatmaps showed which image regions drove each decision, and frequency (FFT) views looked for generator artefacts. I also reviewed cases where one model was right and the other wrong.</p></div>
-          </div>
-        </div>
-        <p class="small muted reveal" style="margin-top:14px">Example images and Grad-CAM maps are not shown here because the dataset contains photographs of people's faces.</p>
       </div>
     </section>
 
@@ -229,18 +143,16 @@
         <div>
           <h2 class="reveal">Limitations</h2>
           <ul class="prose reveal">
-            <li><strong>Same-source testing.</strong> The model was tested on held-out images from the same dataset, not on new datasets or newer image generators. Real-world robustness is not yet proven.</li>
-            <li><strong>Unstable gains.</strong> The benefit of attention changed with the training setup, as the experiment chart shows.</li>
-            <li><strong>Narrow scope.</strong> Only ResNet18 with ECA was compared. Stronger backbones and other attention types remain to be tested.</li>
-            <li><strong>Default threshold.</strong> No threshold tuning or probability calibration was done yet.</li>
+            <li>Tested on held-out images from the same dataset, not on new datasets or newer image generators.</li>
+            <li>The benefit of attention changed with the training setup.</li>
+            <li>No threshold tuning or probability calibration yet.</li>
           </ul>
         </div>
         <div>
-          <h2 class="reveal">Where it applies</h2>
+          <h2 class="reveal">Next steps and uses</h2>
           <ul class="prose reveal">
-            <li><strong>Content moderation:</strong> a first screen that sends likely AI images for human review.</li>
-            <li><strong>Newsrooms and fact-checkers:</strong> a quick signal when verifying user-submitted photos.</li>
-            <li><strong>Next step:</strong> test across unseen generators, and try a two-branch model that combines RGB and frequency features.</li>
+            <li>Test across unseen generators; try a two-branch RGB and frequency model.</li>
+            <li>Use as a first screen for content moderation or fact-checking, with human review.</li>
           </ul>
         </div>
       </div>
@@ -249,26 +161,66 @@
     <section class="case-section">
       <div class="container">
         <h2 class="reveal">Technical details</h2>
+        <p class="lead reveal">For reviewers who want the method.</p>
         <div class="tech-details">
           <details class="disclosure reveal">
-            <summary><span class="t">Training configuration</span><span class="d">Final controlled run</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <summary><span class="t">Model architecture</span><span class="d">ResNet18 with Efficient Channel Attention</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <div class="card diagram">
+                <svg viewBox="0 0 900 300" role="img" aria-label="Diagram of ResNet18 with Efficient Channel Attention: input image, frozen early layers, fine-tuned layer 4, ECA module, classifier, real or AI-generated output">
+                  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+                  <g class="node"><rect x="10" y="40" width="120" height="76" rx="12"/><text x="70" y="72" text-anchor="middle">Input image</text><text class="sub" x="70" y="92" text-anchor="middle">224 × 224 RGB</text></g>
+                  <g class="node"><rect x="170" y="40" width="170" height="76" rx="12"/><text x="255" y="72" text-anchor="middle">ResNet18 layers 1–3</text><text class="sub" x="255" y="92" text-anchor="middle">pretrained, frozen</text></g>
+                  <g class="node"><rect x="380" y="40" width="140" height="76" rx="12"/><text x="450" y="72" text-anchor="middle">Layer 4</text><text class="sub" x="450" y="92" text-anchor="middle">fine-tuned</text></g>
+                  <g class="node hl"><rect x="560" y="40" width="130" height="76" rx="12"/><text x="625" y="72" text-anchor="middle">ECA module</text><text class="sub" x="625" y="92" text-anchor="middle">channel attention</text></g>
+                  <g class="node"><rect x="730" y="40" width="160" height="76" rx="12"/><text x="810" y="72" text-anchor="middle">Classifier</text><text class="sub" x="810" y="92" text-anchor="middle">real or AI-generated</text></g>
+                  <path class="edge" d="M130 78H168M340 78H378M520 78H558M690 78H728" marker-end="url(#ah)"/>
+                  <path class="flow" d="M130 78H168M340 78H378M520 78H558M690 78H728"/>
+                  <text class="group-label" x="625" y="160" text-anchor="middle">Inside the ECA module</text>
+                  <path class="edge" d="M625 116V146" stroke-dasharray="3 4"/>
+                  <g class="node"><rect x="300" y="190" width="150" height="64" rx="10"/><text x="375" y="218" text-anchor="middle">Average each channel</text><text class="sub" x="375" y="236" text-anchor="middle">global pooling</text></g>
+                  <g class="node"><rect x="480" y="190" width="150" height="64" rx="10"/><text x="555" y="218" text-anchor="middle">1D convolution</text><text class="sub" x="555" y="236" text-anchor="middle">neighbouring channels</text></g>
+                  <g class="node"><rect x="660" y="190" width="110" height="64" rx="10"/><text x="715" y="218" text-anchor="middle">Sigmoid</text><text class="sub" x="715" y="236" text-anchor="middle">weights 0–1</text></g>
+                  <g class="node hl"><rect x="800" y="190" width="90" height="64" rx="10"/><text x="845" y="218" text-anchor="middle">Reweight</text><text class="sub" x="845" y="236" text-anchor="middle">channels</text></g>
+                  <path class="edge" d="M450 222H478M630 222H658M770 222H798" marker-end="url(#ah)"/>
+                </svg>
+              </div>
+              <p>ECA adds very few parameters because it uses one small 1D convolution instead of fully connected layers.</p>
+            </div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Data and pipeline</span><span class="d">From raw images to a fair comparison</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner"><ol>
+              <li>Checked all 112,185 DeepDetect-2025 images: no corrupted files or duplicates; 46% AI-generated, 54% real.</li>
+              <li>Split into 72,328 training, 18,081 validation and 21,776 test images. The test set was used once, for the final numbers.</li>
+              <li>Resized to 224 × 224 with ImageNet normalisation; flips and rotations on training images only.</li>
+              <li>Trained both models with identical settings on a Kaggle GPU, with every setting read from environment variables.</li>
+              <li>Compared with standard metrics, confusion matrices and a McNemar test, then inspected Grad-CAM maps and error cases.</li>
+            </ol></div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Confusion matrices</span><span class="d">Where the errors went, before and after</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner">
+              <div class="card chart" data-chart="cm">
+                <script type="application/json">{"labels":["AI-generated","real"],
+                  "cellNames":{"tp":"AI image caught","fn":"AI image missed","fp":"real photo flagged","tn":"real photo passed"},
+                  "states":{"ResNet18 baseline":{"tp":10129,"fn":270,"fp":3388,"tn":7989},
+                            "ResNet18 + ECA":{"tp":10001,"fn":398,"fp":1545,"tn":9832}}}</script>
+              </div>
+              <p>The baseline caught slightly more AI images (recall 97.4% vs 96.2%) but flagged far more real photos. Wrongly accusing real photos damages trust, so ECA's balance is the more useful one.</p>
+            </div>
+          </details>
+          <details class="disclosure reveal">
+            <summary><span class="t">Training and statistical testing</span><span class="d">Configuration and significance</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
             <div class="inner"><ul>
-              <li>ImageNet-pretrained ResNet18; layers 1–3 frozen; layer 4, ECA and the classifier trained.</li>
-              <li>5 epochs, batch size 32, learning rate 5 × 10⁻⁵, cross-entropy loss.</li>
-              <li>Checkpoint chosen on validation performance; test set used once.</li>
+              <li>ImageNet-pretrained ResNet18; layers 1–3 frozen; layer 4, ECA and the classifier trained for 5 epochs (batch 32, learning rate 5 × 10⁻⁵, cross-entropy).</li>
+              <li>McNemar's test on paired predictions: ECA was right where the baseline was wrong on 2,098 images, and the reverse on 383 (p = 2.72 × 10⁻²⁸⁵). This shows the models differ on this test set, not that the gain carries over to other data.</li>
+              <li>Exp. 2 and the final run used the same settings yet gained 3.5 and 7.9 points, so the size of the gain varies between runs. The repository README reports Exp. 2.</li>
             </ul></div>
           </details>
           <details class="disclosure reveal">
-            <summary><span class="t">Statistical testing</span><span class="d">Is the difference real?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><p>McNemar's test compares two models on the same test images, using only the images where they disagree. ECA was right where the baseline was wrong on 2,098 images, and the reverse happened on 383 (p = 2.72 × 10⁻²⁸⁵). This shows the two models behave differently on this test set. It does not show that the gain carries over to other datasets.</p></div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">Interpretability</span><span class="d">Grad-CAM, frequency analysis and error cases</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><p>In many correct predictions, Grad-CAM showed the model focusing on meaningful regions such as eyes, mouth and skin texture. In incorrect ones it was often drawn to background, lighting or hair, so its reasoning is not always aligned with real evidence. A frequency-only input (FFT high-pass) reached 71.6% accuracy, weaker than RGB, but frequency cues may still help as a second input branch. Error review showed that ECA did not improve every image. Sometimes attention shifted focus to less reliable cues.</p></div>
-          </details>
-          <details class="disclosure reveal">
-            <summary><span class="t">A note on the repository</span><span class="d">Two reported runs</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-            <div class="inner"><p>The repository README shows the Exp. 2 run (89.84% accuracy for ECA). This page and the final report use the later, final controlled run (91.08%). Both appear in the experiment chart above.</p></div>
+            <summary><span class="t">Interpretability</span><span class="d">Grad-CAM and frequency analysis</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+            <div class="inner"><p>In correct predictions, Grad-CAM often highlighted meaningful regions such as eyes, mouth and skin texture; in errors, background, lighting or hair. Frequency-only (FFT) input reached 71.6% accuracy, weaker than RGB. Example images are not shown here because the dataset contains photographs of people's faces.</p></div>
           </details>
         </div>
       </div>
@@ -276,7 +228,7 @@
 
     <section class="case-section">
       <div class="container case-nav">
-        <a class="card interactive" href="power-asset-failure-prediction.html"><small>Previous project</small><strong>← Asset Failure Risk Modelling</strong></a>
+        <a class="card interactive" href="infrastructure-reliability.html"><small>Previous project</small><strong>← Infrastructure Reliability Modelling</strong></a>
         <a class="card interactive" href="cyber-incident-rag.html"><small>Next project</small><strong>Cyber Incident Response Assistant →</strong></a>
       </div>
     </section>
@@ -285,6 +237,6 @@
   <footer class="site-footer">
     <div class="container"><span>© <span data-year>2026</span> Irosha Ranaweera</span><a href="../#contact">Get in touch</a></div>
   </footer>
-  <script src="../assets/js/main.js?v=20261128a"></script>
+  <script src="../assets/js/main.js?v=20261129a"></script>
 </body>
 </html>
